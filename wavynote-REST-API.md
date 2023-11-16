@@ -479,7 +479,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
 ## Box 페이지
 ### 노트를 주고 받는 대화방 목록 조회(최대 3개)
 - 메서드: GET
-- URL: https://{ip}:{port}/wavynote/v1.0/box/conversations
+- URL: https://{ip}:{port}/wavynote/v1.0/box/conversationlist
 - 요청
   - 헤더
     - Authorization: Basic {ID:PW Base64 인코딩 데이터}
@@ -513,13 +513,13 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
 *노트의 개수가 많은 경우 페이징 처리가 필요함*
 
 - 메서드: GET
-- URL: https://{ip}:{port}/wavynote/v1.0/box/notelist/{conversation_id}
+- URL: https://{ip}:{port}/wavynote/v1.0/box/notelist?id={conversation_id}
 - 요청
   - 헤더
     - Authorization: Basic {ID:PW Base64 인코딩 데이터}
     - Content-Type: application/x-www-form-urlencoded
   - 본문
-    - `conversation_id`: 특정 친구와 주고받은 노트 목록이 저장되는 대화방의 고유 id 값
+    - `id`: 특정 친구와 주고받은 노트 목록이 저장되는 대화방의 고유 id 값
 - 응답
   - 본문
     - `data`: 특정 친구와 주고받은 노트 정보가 배열 형태로 전달(send_at을 기준으로 정렬됨)
@@ -590,13 +590,13 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
 
 ### 특정 대화방 삭제
 - 메서드: DELETE
-- URL: https://{ip}:{port}/wavynote/v1.0/box/{conversation_id}
+- URL: https://{ip}:{port}/wavynote/v1.0/box/conversation?id={conversation_id}
 - 요청
   - 헤더
     - Authorization: Basic {ID:PW Base64 인코딩 데이터}
     - Content-Type: application/x-www-form-urlencoded
   - 본문
-    - `conversation_id`: 삭제할 대화방의 고유 id 값
+    - `id`: 삭제할 대화방의 고유 id 값
 - 응답
   - 본문
     - `result`: 특정 대화방 삭제에 대한 성공/실패 여부(true/false)
