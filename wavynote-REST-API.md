@@ -327,7 +327,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
         "save_at": "2023-11-01 21:00:00",
         "title": "나의첫번째노트",
         "content": "나의 첫 웨이비노트 본문 내용입니다.",
-        "keyword": "일상"
+        "keyword": ["일상∙생각", "마음챙김"]
     }
     ```
 - 응답
@@ -470,7 +470,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
         "save_at": "2023-11-01 21:00:00",
         "title": "나의첫번째노트",
         "content": "나의 첫 웨이비노트 본문 내용입니다.",
-        "keyword": "일상"
+        "keyword": ["일상∙생각", "마음챙김"]
     }
     ```
 
@@ -584,7 +584,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
         "send_at": "2023-11-01 23:20:12",
         "title": "나의첫번째노트",
         "content": "나의 첫 웨이비노트 본문 내용입니다.",
-        "keyword": "일상"
+        "keyword": ["일상∙생각", "마음챙김"]
     }
     ```
 
