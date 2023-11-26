@@ -323,7 +323,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     ```json
     {
         "folder_id": "980e71ba-0395-49aa-833e-3ebc76b3ec88",
-        "from": "wavynoteadmin",
+        "from": "wavynoteadmin@gmail.com",
         "save_at": "2023-11-01 21:00:00",
         "title": "나의첫번째노트",
         "content": "나의 첫 웨이비노트 본문 내용입니다.",
@@ -359,8 +359,8 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     ```json
     {
         "note_id": "09d05df1-2958-4a3d-b910-3b4fb079327b",
-        "from": "wavynoteadmin",
-        "to": "somebody",
+        "from": "wavynoteadmin@gmail.com",
+        "to": "somebody@naver.com",
         "conversation_id": "1afc571d-61bf-4cef-95ce-ab791f999297",
         "send_at": "2023-11-01 23:20:12"
     }
@@ -393,7 +393,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     ```json
     {
         "note_id": "09d05df1-2958-4a3d-b910-3b4fb079327b",
-        "host_id": "wavynoteadmin"
+        "host_id": "wavynoteadmin@gmail.com"
     }
     ```
 - 응답
@@ -425,7 +425,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     ```json
     {
         "note_id": "09d05df1-2958-4a3d-b910-3b4fb079327b",
-        "from": "wavynoteadmin"
+        "from": "wavynoteadmin@gmail.com"
     }
     ```
 - 응답
@@ -466,7 +466,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     {
         "note_id": "09d05df1-2958-4a3d-b910-3b4fb079327b",
         "folder_id": "980e71ba-0395-49aa-833e-3ebc76b3ec88",
-        "from": "wavynoteadmin",
+        "from": "wavynoteadmin@gmail.com",
         "save_at": "2023-11-01 21:00:00",
         "title": "나의첫번째노트",
         "content": "나의 첫 웨이비노트 본문 내용입니다.",
@@ -535,16 +535,16 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
         "data": [
             {
                 "note_id": "1e5b9d7b-dfaa-4ad0-bcdb-d82cd3819650",
-                "from": "somebody",
-                "to": "wavynoteadmin",
+                "from": "somebody@naver.com",
+                "to": "wavynoteadmin@gmail.com",
                 "title": "일상공유해요",
                 "preview": "일상공유에 대한 본문내용입니다.",
                 "send_at": "2023-10-29 21:00:48"
             },
             {
                 "note_id": "09d05df1-2958-4a3d-b910-3b4fb079327b",
-                "from": "wavynoteadmin",
-                "to": "somebody",
+                "from": "wavynoteadmin@gmail.com",
+                "to": "somebody@naver.com",
                 "title": "나의첫번째노트",
                 "preview": "나의 첫 웨이비노트 본문 내용입니다.",
                 "send_at": "2023-11-01 23:20:12",
@@ -578,8 +578,8 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     {
         "note_id": "09d05df1-2958-4a3d-b910-3b4fb079327b",
         "folder_id": "980e71ba-0395-49aa-833e-3ebc76b3ec88",
-        "from": "wavynoteadmin",
-        "to": "somebody",
+        "from": "wavynoteadmin@gmail.com",
+        "to": "somebody@naver.com",
         "save_at": "2023-11-01 21:00:00",
         "send_at": "2023-11-01 23:20:12",
         "title": "나의첫번째노트",
