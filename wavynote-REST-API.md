@@ -318,7 +318,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     - `save_at`: 노트 저장 시점의 timestamp 정보
     - `title`: 내가 쓴 노트의 제목
     - `content`: 내가 쓴 노트의 본문 내용
-    - `keyword`: 내가 쓴 노트의 키워드
+    - `keywords`: 내가 쓴 노트의 키워드
   - 요청 본문 예시
     ```json
     {
@@ -327,7 +327,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
         "save_at": "2023-11-01 21:00:00",
         "title": "나의첫번째노트",
         "content": "나의 첫 웨이비노트 본문 내용입니다.",
-        "keyword": ["일상∙생각", "마음챙김"]
+        "keywords": ["일상∙생각", "마음챙김"]
     }
     ```
 - 응답
@@ -460,7 +460,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     - `save_at`: 내가 조회한 노트를 저장한 마지막 날짜 및 시간 정보
     - `title`: 내가 조회한 노트의 제목 
     - `content`: 내가 조회한 노트의 본문 내용
-    - `keyword`: 내가 조회한 노트의 키워드
+    - `keywords`: 내가 조회한 노트의 키워드
   - 응답 본문 예시
     ```json
     {
@@ -470,7 +470,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
         "save_at": "2023-11-01 21:00:00",
         "title": "나의첫번째노트",
         "content": "나의 첫 웨이비노트 본문 내용입니다.",
-        "keyword": ["일상∙생각", "마음챙김"]
+        "keywords": ["일상∙생각", "마음챙김"]
     }
     ```
 
@@ -572,7 +572,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     - `send_at`: 내가 조회한 노트를 송신한 날짜 및 시간 정보
     - `title`: 내가 조회한 노트의 제목 
     - `content`: 내가 조회한 노트의 본문 내용
-    - `keyword`: 내가 조회한 노트의 키워드
+    - `keywords`: 내가 조회한 노트의 키워드
   - 응답 본문 예시
     ```json
     {
@@ -584,7 +584,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
         "send_at": "2023-11-01 23:20:12",
         "title": "나의첫번째노트",
         "content": "나의 첫 웨이비노트 본문 내용입니다.",
-        "keyword": ["일상∙생각", "마음챙김"]
+        "keywords": ["일상∙생각", "마음챙김"]
     }
     ```
 
