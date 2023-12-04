@@ -78,12 +78,12 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
         {
           "folder_id": "a3106a0c-5ce7-40f6-81f4-ff9b8ebb240b",
           "folder_name": "생각정리",
-          "note_count": "5"
+          "note_count": 5
         },
         {
           "folder_id": "980e71ba-0395-49aa-833e-3ebc76b3ec88",
           "folder_name": "나의웨이비노트",
-          "note_count": "3"
+          "note_count": 3
         }
       ]
     }
@@ -497,12 +497,12 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
             {
                 "conversation_id": "1afc571d-61bf-4cef-95ce-ab791f999297",
                 "opp_nickname": "누군가",
-                "note_count": "20"
+                "note_count": 20
             },
             {
                 "conversation_id": "e1ce587c-c6c0-46fc-b59d-fd8316a4502a",
                 "opp_nickname": "또다른누군가",
-                "note_count": "2"
+                "note_count": 2
             }
         ]
     }
