@@ -456,7 +456,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
   - 본문
     - `note_id`: 내가 조회한 노트의 고유 id 값
     - `folder_id`: 내가 조회한 노트가 포함되어 있는 폴더의 고유 id 값
-    - `from`: 내가 조회한 노트 작성자의 id
+    - `from_id`: 내가 조회한 노트 작성자의 id
     - `save_at`: 내가 조회한 노트를 저장한 마지막 날짜 및 시간 정보
     - `title`: 내가 조회한 노트의 제목 
     - `content`: 내가 조회한 노트의 본문 내용
@@ -466,7 +466,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     {
         "note_id": "09d05df1-2958-4a3d-b910-3b4fb079327b",
         "folder_id": "980e71ba-0395-49aa-833e-3ebc76b3ec88",
-        "from": "wavynoteadmin@gmail.com",
+        "from_id": "wavynoteadmin@gmail.com",
         "save_at": "2023-11-01 21:00:00",
         "title": "나의첫번째노트",
         "content": "나의 첫 웨이비노트 본문 내용입니다.",
@@ -524,8 +524,8 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
   - 본문
     - `data`: 특정 친구와 주고받은 노트 정보가 배열 형태로 전달(send_at을 기준으로 정렬됨)
       - `note_id`: 노트의 고유 id 값
-      - `from`: 노트의 송신자 id
-      - `to`: 노트의 수신자 id
+      - `from_id`: 노트의 송신자 id
+      - `to_id`: 노트의 수신자 id
       - `title`: 노트의 제목
       - `preview`: 노트의 본문 내용 미리보기
       - `send_at`: 노트를 보낸 날짜 및 시간 정보
@@ -535,16 +535,16 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
         "data": [
             {
                 "note_id": "1e5b9d7b-dfaa-4ad0-bcdb-d82cd3819650",
-                "from": "somebody@naver.com",
-                "to": "wavynoteadmin@gmail.com",
+                "from_id": "somebody@naver.com",
+                "to_id": "wavynoteadmin@gmail.com",
                 "title": "일상공유해요",
                 "preview": "일상공유에 대한 본문내용입니다.",
                 "send_at": "2023-10-29 21:00:48"
             },
             {
                 "note_id": "09d05df1-2958-4a3d-b910-3b4fb079327b",
-                "from": "wavynoteadmin@gmail.com",
-                "to": "somebody@naver.com",
+                "from_id": "wavynoteadmin@gmail.com",
+                "to_id": "somebody@naver.com",
                 "title": "나의첫번째노트",
                 "preview": "나의 첫 웨이비노트 본문 내용입니다.",
                 "send_at": "2023-11-01 23:20:12",
@@ -566,8 +566,8 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
   - 본문
     - `note_id`: 내가 조회한 노트의 고유 id 값
     - `folder_id`: 내가 조회한 노트가 포함되어 있는 폴더의 고유 id 값
-    - `from`: 내가 조회한 노트의 송신자 id
-    - `to`: 내가 조회한 노트의 수신자 id
+    - `from_id`: 내가 조회한 노트의 송신자 id
+    - `to_id`: 내가 조회한 노트의 수신자 id
     - `save_at`: 내가 조회한 노트를 저장한 마지막 날짜 및 시간 정보 
     - `send_at`: 내가 조회한 노트를 송신한 날짜 및 시간 정보
     - `title`: 내가 조회한 노트의 제목 
@@ -578,8 +578,8 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     {
         "note_id": "09d05df1-2958-4a3d-b910-3b4fb079327b",
         "folder_id": "980e71ba-0395-49aa-833e-3ebc76b3ec88",
-        "from": "wavynoteadmin@gmail.com",
-        "to": "somebody@naver.com",
+        "from_id": "wavynoteadmin@gmail.com",
+        "to_id": "somebody@naver.com",
         "save_at": "2023-11-01 21:00:00",
         "send_at": "2023-11-01 23:20:12",
         "title": "나의첫번째노트",
