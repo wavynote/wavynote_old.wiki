@@ -318,7 +318,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     - Content-Type: application/json
   - 본문
     - `folder_id`: 내가 쓴 노트가 포함되어 있는 폴더의 고유 id 값
-    - `from`: 작성자의 id
+    - `from_id`: 작성자의 id
     - `save_at`: 노트 저장 시점의 timestamp 정보
     - `title`: 내가 쓴 노트의 제목
     - `content`: 내가 쓴 노트의 본문 내용
@@ -327,7 +327,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     ```json
     {
         "folder_id": "980e71ba-0395-49aa-833e-3ebc76b3ec88",
-        "from": "wavynoteadmin@gmail.com",
+        "from_id": "wavynoteadmin@gmail.com",
         "save_at": "2023-11-01 21:00:00",
         "title": "나의첫번째노트",
         "content": "나의 첫 웨이비노트 본문 내용입니다.",
@@ -355,16 +355,16 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     - Content-Type: application/json
   - 본문
     - `note_id`: 내가 쓴 노트의 고유 id 값
-    - `from`: 작성자의 id
-    - `to`: 내가 쓴 노트를 보내는 대상의 id
+    - `from_id`: 작성자의 id
+    - `to_id`: 내가 쓴 노트를 보내는 대상의 id
     - `conversation_id`: 대화방의 고유 id 값
     - `send_at`: 보낸 시간
   - 요청 본문 예시
     ```json
     {
         "note_id": "09d05df1-2958-4a3d-b910-3b4fb079327b",
-        "from": "wavynoteadmin@gmail.com",
-        "to": "somebody@naver.com",
+        "from_id": "wavynoteadmin@gmail.com",
+        "to_id": "somebody@naver.com",
         "conversation_id": "1afc571d-61bf-4cef-95ce-ab791f999297",
         "send_at": "2023-11-01 23:20:12"
     }
@@ -424,12 +424,12 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     - Content-Type: application/json
   - 본문
     - `note_id`: 랜덤 매칭을 통해 임의의 대상에게 보낼 노트의 고유 id 값
-    - `from`: 노트를 보내는 사용자의 id
+    - `from_id`: 노트를 보내는 사용자의 id
   - 요청 본문 예시
     ```json
     {
         "note_id": "09d05df1-2958-4a3d-b910-3b4fb079327b",
-        "from": "wavynoteadmin@gmail.com"
+        "from_id": "wavynoteadmin@gmail.com"
     }
     ```
 - 응답
@@ -513,7 +513,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     ```
 
 ### 특정 친구와 주고받은 노트 목록
-*받은 노트와 보낸 노트 구분은 from, to 필드를 통해서 + timestamp를 통해 노트의 순서 배치*<br>
+*받은 노트와 보낸 노트 구분은 from_id, to_id 필드를 통해서 + timestamp를 통해 노트의 순서 배치*<br>
 *노트의 개수가 많은 경우 페이징 처리가 필요함*
 
 - 메서드: GET
