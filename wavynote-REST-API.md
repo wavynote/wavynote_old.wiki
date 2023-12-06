@@ -133,12 +133,14 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     - Authorization: Basic {ID:PW Base64 인코딩 데이터}
     - Content-Type: application/json
   - 본문
-    - `folder_id`: 이름을 변경하고자 하는 폴더의 고유 id 값
+    - `folder_id`: 이름을 변경할 폴더의 고유 id 값
+    - `user_id`: 이름을 변경할 폴더를 소유하고 있는 사용자 ID
     - `folder_name`: 변경할 폴더 이름
   - 요청 본문 예시
     ```json
     {
         "folder_id": "a3106a0c-5ce7-40f6-81f4-ff9b8ebb240b",
+        "user_id": "wavynoteadmin@gmail.com",
     	"folder_name": "생각정리"
     }
     ```
@@ -162,12 +164,14 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     - Authorization: Basic {ID:PW Base64 인코딩 데이터}
     - Content-Type: application/json
   - 본문
+    - `user_id`: 삭제할 폴더를 소유하고 있는 사용자 ID
     - `data`: 삭제할 폴더 정보를 배열 형태로 입력
       - `folder_id`: 삭제할 폴더의 고유 id 값
       - `folder_name`: 삭제할 폴더의 이름
   - 요청 본문 예시
     ```json
     {
+      "user_id": "wavynoteadmin@gmail.com"
       "data": [
         {
           "folder_id": "a3106a0c-5ce7-40f6-81f4-ff9b8ebb240b",
