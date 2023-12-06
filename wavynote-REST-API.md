@@ -616,3 +616,51 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
 <br>
 
 ## Profile 페이지
+### 로그인 요청
+- 메서드: POST
+- URL: https://{ip}:{port}/wavynote/v1.0/profile/signin
+- 요청
+  - 헤더
+    - Authorization: Basic {ID:PW Base64 인코딩 데이터}
+    - Content-Type: application/json
+  - 본문
+  - 요청 본문 예시
+    ```json
+    ```
+- 응답
+  - 본문
+  - 응답 본문 예시
+    ```json
+    ```
+
+### 회원 가입 시 ID 중복 체크
+- 메서드: GET
+- URL: https://{ip}:{port}/wavynote/v1.0/profile/duplicate?id={user_id}
+- 요청
+  - 헤더
+    - Authorization: Basic {ID:PW Base64 인코딩 데이터}
+    - Content-Type: application/x-www-form-urlencoded
+  - 본문
+- 응답
+  - 본문
+  - 응답 본문 예시
+    ```json
+    ```
+
+### 회원 가입 요청
+*SIGN UP 시, 프로필 사진이 등록됨(이모지). 따라서 회원 정보에 프로필 사진 정보가 추가될 수 있도록 칼럼 추가 해야함*
+- 메서드: POST
+- URL: https://{ip}:{port}/wavynote/v1.0/profile/signup
+- 요청
+  - 헤더
+    - Authorization: Basic {ID:PW Base64 인코딩 데이터}
+    - Content-Type: application/json
+  - 본문
+  - 요청 본문 예시
+    ```json
+    ```
+- 응답
+  - 본문
+  - 응답 본문 예시
+    ```json
+    ```
