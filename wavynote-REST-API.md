@@ -27,6 +27,9 @@
   - [특정 노트 조회](#특정-노트-조회)
   - [특정 대화방 삭제](#특정-대화방-삭제)
 - [Profile 페이지](#profile-페이지)
+  - [로그인 요청](#로그인-요청)
+  - [회원 가입 시 ID 중복 체크](#회원-가입-시-id-중복-체크)
+  - [회원 가입 요청](#회원-가입-요청)
 
 <br>
 
@@ -616,7 +619,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
 <br>
 
 ## Profile 페이지
-### 로그인 요청
+### 로그인 요청
 - 메서드: POST
 - URL: https://{ip}:{port}/wavynote/v1.0/profile/signin
 - 요청
