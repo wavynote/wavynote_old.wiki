@@ -64,16 +64,19 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
 ## Main 페이지
 ### 존재하는 모든 폴더 목록 조회
 - 메서드: GET
-- URL: https://{ip}:{port}/wavynote/v1.0/main/folderlist
+- URL: https://{ip}:{port}/wavynote/v1.0/main/folderlist?id={user_id}
 - 요청
   - 헤더
     - Authorization: Basic {ID:PW Base64 인코딩 데이터}
     - Content-Type: application/x-www-form-urlencoded
+  - 본문
+    - `id`: 사용자 id
 - 응답
   - 본문
-    - `folder_id`: 폴더의 고유 id 값
-    - `folder_name`: 폴더 이름
-    - `note_count`: 폴더에 존재하는 노트의 총 개수
+    - `data`: 해당 사용자가 생성한 모든 폴더 목록
+     - `folder_id`: 폴더의 고유 id 값
+     - `folder_name`: 폴더 이름
+     - `note_count`: 폴더에 존재하는 노트의 총 개수
   - 응답 본문 예시
     ```json
     {
@@ -97,12 +100,13 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
 *사용자가 별도의 폴더 생성 없이 노트만 추가한 경우는 어떻게 처리해야 하는가?*
 
 - 메서드: GET
-- URL: https://{ip}:{port}/wavynote/v1.0/main/notelist?fid={folder_id}
+- URL: https://{ip}:{port}/wavynote/v1.0/main/notelist?uid={user_id}&fid={folder_id}
 - 요청
   - 헤더
     - Authorization: Basic {ID:PW Base64 인코딩 데이터}
     - Content-Type: application/x-www-form-urlencoded
   - 본문
+    - `uid`: 사용자 id
     - `fid`: 폴더의 고유 id 값
     - ~~`pn`: 페이지 번호~~
     - ~~`mc`: 페이지별로 보여줄 최대 노트 개수~~
@@ -209,12 +213,14 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     - Authorization: Basic {ID:PW Base64 인코딩 데이터}
     - Content-Type: application/json
   - 본문
+    - `user_id`: 사용자 id
     - `data`: 삭제할 노트 정보를 배열 형태로 입력
       - `folder_id`: 삭제할 노트가 포함되어 있는 폴더의 고유 id 값
       - `note_id`: 삭제할 노트의 고유한 id 값
   - 요청 본문 예시
     ```json
     {
+      "user_id": "wavynoteadmin@gmail.com"
       "data": [
         {
           "folder_id": "a3106a0c-5ce7-40f6-81f4-ff9b8ebb240b",
@@ -241,12 +247,13 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
 
 ### 전체 폴더를 대상으로 노트 내용 검색
 - 메서드: GET
-- URL: https://{ip}:{port}/wavynote/v1.0/search/top?query={검색어}
+- URL: https://{ip}:{port}/wavynote/v1.0/search/top?id={user_id}&query={검색어}
 - 요청
   - 헤더
     - Authorization: Basic {ID:PW Base64 인코딩 데이터}
     - Content-Type: application/x-www-form-urlencoded
   - 본문
+    - `id`: 사용자 id
     - `query`: 검색어(노트의 제목과 본문에서 검색을 수행함)
 - 응답
   - 본문
@@ -487,11 +494,13 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
 ## Box 페이지
 ### 노트를 주고 받는 대화방 목록 조회(최대 3개)
 - 메서드: GET
-- URL: https://{ip}:{port}/wavynote/v1.0/box/conversationlist
+- URL: https://{ip}:{port}/wavynote/v1.0/box/conversationlist?id={user_id}
 - 요청
   - 헤더
     - Authorization: Basic {ID:PW Base64 인코딩 데이터}
     - Content-Type: application/x-www-form-urlencoded
+  - 본문
+    - `id`: 사용자 id
 - 응답
   - 본문
     - `data`: 노트를 주고 받는 대화방 정보를 배열 형태로 전달
