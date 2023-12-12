@@ -5,7 +5,7 @@
 - [wavynote REST API](#wavynote-rest-api)
 - [Flowchart 기반 REST API 리스트업](#flowchart-기반-rest-api-리스트업)
 - [요구사항](#요구사항)
-- [요청](#요청)
+- [요청](#요청)box/show
 - [응답](#응답)
 - [Main 페이지](#main-페이지)
   - [존재하는 모든 폴더 목록 조회](#존재하는-모든-폴더-목록-조회)
@@ -572,13 +572,14 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
 
 ### 특정 노트 조회
 - 메서드: GET
-- URL: https://{ip}:{port}/wavynote/v1.0/box/show?id={note_id}
+- URL: https://{ip}:{port}/wavynote/v1.0/box/show?uid={user_id}&nid={note_id}
 - 요청
   - 헤더
     - Authorization: Basic {ID:PW Base64 인코딩 데이터}
     - Content-Type: application/x-www-form-urlencoded
   - 본문
-    - `id`: 조회할 노트의 고유 id 값
+    - `uid`: 사용자 id
+    - `nid`: 조회할 노트의 고유 id 값
 - 응답
   - 본문
     - `note_id`: 내가 조회한 노트의 고유 id 값
