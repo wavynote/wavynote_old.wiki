@@ -607,13 +607,14 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
 
 ### 특정 대화방 삭제
 - 메서드: DELETE
-- URL: https://{ip}:{port}/wavynote/v1.0/box/conversation?id={conversation_id}
+- URL: https://{ip}:{port}/wavynote/v1.0/box/conversation?uid={user_id}&cid={conversation_id}
 - 요청
   - 헤더
     - Authorization: Basic {ID:PW Base64 인코딩 데이터}
     - Content-Type: application/x-www-form-urlencoded
   - 본문
-    - `id`: 삭제할 대화방의 고유 id 값
+    - `uid`: 사용자 id
+    - `cid`: 삭제할 대화방의 고유 id 값
 - 응답
   - 본문
     - `result`: 특정 대화방 삭제에 대한 성공/실패 여부(true/false)
