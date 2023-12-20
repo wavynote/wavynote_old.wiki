@@ -28,6 +28,10 @@
   - [특정 친구와 주고받은 노트 목록](#특정-친구와-주고받은-노트-목록)
   - [특정 노트 조회](#특정-노트-조회)
   - [특정 대화방 삭제](#특정-대화방-삭제)
+- [오픈노트 페이지](#오픈노트-페이지)
+  - [사용자 키워드 기반으로 오픈노트에 공유된 노트 목록 조회](#사용자-키워드-기반으로-오픈노트에-공유된-노트-목록-조회)
+  - [특정 오픈노트 조회](#특정-오픈노트-조회)
+  - [오픈노트 대상으로 노트 내용 검색](#오픈노트-대상으로-노트-내용-검색)
 - [SignUp/SignIn 페이지](#signupsignin-페이지)
   - [로그인 요청](#로그인-요청)
   - [회원 가입 시 ID 중복 체크](#회원-가입-시-id-중복-체크)
@@ -741,6 +745,55 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
         "result": "true",
         "msg": ""
     }
+    ```
+
+<br>
+
+## 오픈노트 페이지
+### 사용자 키워드 기반으로 오픈노트에 공유된 노트 목록 조회
+- 메서드: GET
+- URL: https://{ip}:{port}/wavynote/v1.0/opennote/list?uid={user_id}
+- 요청
+  - 헤더
+    - Authorization: Basic {ID:PW Base64 인코딩 데이터}
+    - Content-Type: application/x-www-form-urlencoded
+  - 본문
+    - `uid`: 사용자 id
+- 응답
+  - 본문
+  - 응답 본문 예시
+    ```json
+    ```
+
+### 특정 오픈노트 조회
+- 메서드: GET
+- URL: https://{ip}:{port}/wavynote/v1.0/opennote/show?nid={note_id}&cid={conversation_id}
+- 요청
+  - 헤더
+    - Authorization: Basic {ID:PW Base64 인코딩 데이터}
+    - Content-Type: application/x-www-form-urlencoded
+  - 본문
+    - `nid`:
+    - `cid`:
+- 응답
+  - 본문
+  - 응답 본문 예시
+    ```json
+    ```
+
+### 오픈노트 대상으로 노트 내용 검색
+- 메서드: GET
+- URL: https://{ip}:{port}/wavynote/v1.0/search/opennote?query={query}
+- 요청
+  - 헤더
+    - Authorization: Basic {ID:PW Base64 인코딩 데이터}
+    - Content-Type: application/x-www-form-urlencoded
+  - 본문
+    - `query`:
+- 응답
+  - 본문
+  - 응답 본문 예시
+    ```json
     ```
 
 <br>
