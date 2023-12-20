@@ -5,28 +5,30 @@
 - [wavynote REST API](#wavynote-rest-api)
 - [Flowchart 기반 REST API 리스트업](#flowchart-기반-rest-api-리스트업)
 - [요구사항](#요구사항)
-- [요청](#요청)box/show
+- [요청](#요청)
 - [응답](#응답)
-- [Main 페이지](#main-페이지)
+- [나의노트 페이지](#나의노트-페이지)
   - [존재하는 모든 폴더 목록 조회](#존재하는-모든-폴더-목록-조회)
   - [특정 폴더에 존재하는 모든 노트 조회](#특정-폴더에-존재하는-모든-노트-조회)
+  - [폴더 추가](#폴더-추가)
   - [특정 폴더 이름 변경](#특정-폴더-이름-변경)
   - [특정 폴더 삭제](#특정-폴더-삭제)
+  - [노트가 저장되는 폴더 변경](#노트가-저장되는-폴더-변경)
   - [내가 쓴 특정 노트 삭제](#내가-쓴-특정-노트-삭제)
   - [전체 폴더를 대상으로 노트 내용 검색](#전체-폴더를-대상으로-노트-내용-검색)
   - [특정 폴더를 대상으로 글 내용 검색](#특정-폴더를-대상으로-글-내용-검색)
-- [Write 페이지](#write-페이지)
   - [내가 쓴 노트 저장](#내가-쓴-노트-저장)
   - [내가 쓴 노트를 특정 대상에게 보내기](#내가-쓴-노트를-특정-대상에게-보내기)
   - [내가 쓴 노트를 오픈 노트에 공유하기](#내가-쓴-노트를-오픈-노트에-공유하기)
-  - [내가 쓴 노트를 랜덤 매칭을 통해 (비슷한 관심 주제를 갖는)임의의 대상의 노트로 보내기](#내가-쓴-노트를-랜덤-매칭을-통해-비슷한-관심-주제를-갖는임의의-대상의-노트로-보내기)
+  - [내가 쓴 노트를 랜덤 매칭을 통해 (비슷한 관심 주제를 갖는)임의의 대상에게 보내기](#내가-쓴-노트를-랜덤-매칭을-통해-비슷한-관심-주제를-갖는임의의-대상에게-보내기)
   - [내가 쓴 노트 조회](#내가-쓴-노트-조회)
-- [Box 페이지](#box-페이지)
+  - [내가 쓴 노트 갱신](#내가-쓴-노트-갱신)
+- [받은노트 페이지](#받은노트-페이지)
   - [노트를 주고 받는 대화방 목록 조회(최대 3개)](#노트를-주고-받는-대화방-목록-조회최대-3개)
   - [특정 친구와 주고받은 노트 목록](#특정-친구와-주고받은-노트-목록)
   - [특정 노트 조회](#특정-노트-조회)
   - [특정 대화방 삭제](#특정-대화방-삭제)
-- [Profile 페이지](#profile-페이지)
+- [SignUp/SignIn 페이지](#signupsignin-페이지)
   - [로그인 요청](#로그인-요청)
   - [회원 가입 시 ID 중복 체크](#회원-가입-시-id-중복-체크)
   - [회원 가입 요청](#회원-가입-요청)
@@ -61,7 +63,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
 
 <br>
 
-## Main 페이지
+## 나의노트 페이지
 ### 존재하는 모든 폴더 목록 조회
 - 메서드: GET
 - URL: https://{ip}:{port}/wavynote/v1.0/main/folderlist?id={user_id}
@@ -133,8 +135,37 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     }
     ```
 
-### 특정 폴더 이름 변경
+### 폴더 추가
 - 메서드: POST
+- URL: https://{ip}:{port}/wavynote/v1.0/main/folder
+- 요청
+  - 헤더
+    - Authorization: Basic {ID:PW Base64 인코딩 데이터}
+    - Content-Type: application/json
+  - 본문
+    - `user_id`: 추가할 폴더를 소유하고 있는 사용자 ID
+    - `folder_name`: 추가할 폴더 이름
+  - 요청 본문 예시
+    ```json
+    {
+        "user_id": "wavynoteadmin@gmail.com",
+    	"folder_name": "새해목표"
+    }
+    ```
+- 응답
+  - 본문
+    - `result`: 폴더 추가에 대한 성공/실패 여부(true/false)
+    - `msg`: 실패 시 반환하는 에러 메시지
+  - 응답 본문 예시
+    ```json
+    {
+        "result": "true",
+        "msg": ""
+    }
+    ```
+
+### 특정 폴더 이름 변경
+- 메서드: PUT
 - URL: https://{ip}:{port}/wavynote/v1.0/main/folder
 - 요청
   - 헤더
@@ -179,7 +210,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
   - 요청 본문 예시
     ```json
     {
-      "user_id": "wavynoteadmin@gmail.com"
+      "user_id": "wavynoteadmin@gmail.com",
       "data": [
         {
           "folder_id": "a3106a0c-5ce7-40f6-81f4-ff9b8ebb240b",
@@ -204,6 +235,39 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     }
     ```
 
+### 노트가 저장되는 폴더 변경
+- 메서드: PUT
+- URL: https://{ip}:{port}/wavynote/v1.0/main/notefolder
+- 요청
+  - 헤더
+    - Authorization: Basic {ID:PW Base64 인코딩 데이터}
+    - Content-Type: application/json
+  - 본문
+    - `user_id`: 사용자 id
+    - `folder_id`: 노트를 저장할 폴더의 고유 id 값
+    - `notes`: 폴더를 변경할 노트의 고유한 id 값
+  - 요청 본문 예시
+    ```json
+    {
+      "user_id": "wavynoteadmin@gmail.com",
+      "folder_id": "980e71ba-0395-49aa-833e-3ebc76b3ec88",
+      "notes": [
+        "ebec3eaf-b2f3-45f9-9d7a-4488492f7bfc",
+        "09d05df1-2958-4a3d-b910-3b4fb079327b"
+      ]
+    }
+    ```
+- 응답
+  - 본문
+    - `result`: 노트가 저정되는 폴더 변경에 대한 성공/실패 여부(true/false)
+    - `msg`: 실패 시 반환하는 에러 메시지
+  - 응답 본문 예시
+    ```json
+    {
+        "result": "true",
+        "msg": ""
+    }
+    ```
 
 ### 내가 쓴 특정 노트 삭제
 - 메서드: DELETE
@@ -220,7 +284,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
   - 요청 본문 예시
     ```json
     {
-      "user_id": "wavynoteadmin@gmail.com"
+      "user_id": "wavynoteadmin@gmail.com",
       "data": [
         {
           "folder_id": "a3106a0c-5ce7-40f6-81f4-ff9b8ebb240b",
@@ -313,9 +377,6 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     }
     ```
 
-<br>
-
-## Write 페이지
 ### 내가 쓴 노트 저장
 *대화 상대가 지정된 경우가 아님*<br>
 *노트의 고유한 id 값은 저장 시점에 자동으로 생성(uuid)*<br>
@@ -330,19 +391,19 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
   - 본문
     - `folder_id`: 내가 쓴 노트가 포함되어 있는 폴더의 고유 id 값
     - `from_id`: 작성자의 id
-    - `save_at`: 노트 저장 시점의 timestamp 정보
     - `title`: 내가 쓴 노트의 제목
     - `content`: 내가 쓴 노트의 본문 내용
-    - `keywords`: 내가 쓴 노트의 키워드
+    - `keywords`: 내가 쓴 노트의 키워드의 고유 id 값
   - 요청 본문 예시
     ```json
     {
         "folder_id": "980e71ba-0395-49aa-833e-3ebc76b3ec88",
         "from_id": "wavynoteadmin@gmail.com",
-        "save_at": "2023-11-01 21:00:00",
         "title": "나의첫번째노트",
         "content": "나의 첫 웨이비노트 본문 내용입니다.",
-        "keywords": ["일상∙생각", "마음챙김"]
+        "keywords": [
+            "b0d88d67-01fd-47f8-b426-6ca0657d0f6e"
+        ]
     }
     ```
 - 응답
@@ -369,7 +430,6 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     - `from_id`: 작성자의 id
     - `to_id`: 내가 쓴 노트를 보내는 대상의 id
     - `conversation_id`: 대화방의 고유 id 값
-    - `send_at`: 보낸 시간
   - 요청 본문 예시
     ```json
     {
@@ -377,7 +437,6 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
         "from_id": "wavynoteadmin@gmail.com",
         "to_id": "somebody@naver.com",
         "conversation_id": "1afc571d-61bf-4cef-95ce-ab791f999297",
-        "send_at": "2023-11-01 23:20:12"
     }
     ```
 - 응답
@@ -423,8 +482,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     }
     ```
 
-### 내가 쓴 노트를 랜덤 매칭을 통해 (비슷한 관심 주제를 갖는)임의의 대상의 노트로 보내기
-*랜덤 매칭의 대상은 오픈 노트에 등록된 노트로 한정하는것이 맞는가?*<br>
+### 내가 쓴 노트를 랜덤 매칭을 통해 (비슷한 관심 주제를 갖는)임의의 대상에게 보내기
 *응답값에 매칭된 대화방에 대한 정보가 필요한가?*
 
 - 메서드: POST
@@ -459,20 +517,23 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
 *응답값에 `conversation_id`와 `to` 정보가 필요한가?*
 
 - 메서드: GET
-- URL: https://{ip}:{port}/wavynote/v1.0/write/show?id={note_id}
+- URL: https://{ip}:{port}/wavynote/v1.0/write/show?uid={user_id}&nid={note_id}
 - 요청
   - 헤더
     - Authorization: Basic {ID:PW Base64 인코딩 데이터}
     - Content-Type: application/x-www-form-urlencoded
   - 본문
-    - ~~`type`: 글의 종류(my/send/recv/open)~~
-    - `id`: 조회 대상이 되는 노트의 고유 id 값
+    - `uid`: 사용자 id
+    - `nid`: 조회 대상이 되는 노트의 고유 id 값
 - 응답
   - 본문
     - `note_id`: 내가 조회한 노트의 고유 id 값
     - `folder_id`: 내가 조회한 노트가 포함되어 있는 폴더의 고유 id 값
+    - `conversation_id`: 내가 조회한 노트가 포함되어 있는 대화방의 고유 id 값
     - `from_id`: 내가 조회한 노트 작성자의 id
+    - `to_id`: 내가 조회한 노트를 수신한 사용자의 id
     - `save_at`: 내가 조회한 노트를 저장한 마지막 날짜 및 시간 정보
+    - `send_at`: 내가 조회한 노트를 송신한 날짜 및 시간 정보
     - `title`: 내가 조회한 노트의 제목 
     - `content`: 내가 조회한 노트의 본문 내용
     - `keywords`: 내가 조회한 노트의 키워드
@@ -481,17 +542,63 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     {
         "note_id": "09d05df1-2958-4a3d-b910-3b4fb079327b",
         "folder_id": "980e71ba-0395-49aa-833e-3ebc76b3ec88",
+        "conversation_id": "",
         "from_id": "wavynoteadmin@gmail.com",
+        "to_id": "somebody@naver.com",
         "save_at": "2023-11-01 21:00:00",
+        "send_at": "2023-11-01 23:20:12",
         "title": "나의첫번째노트",
         "content": "나의 첫 웨이비노트 본문 내용입니다.",
-        "keywords": ["일상∙생각", "마음챙김"]
+        "keywords": [
+            "b0d88d67-01fd-47f8-b426-6ca0657d0f6e"
+        ]
+    }
+    ```
+
+### 내가 쓴 노트 갱신
+*응답값에 `conversation_id`와 `to` 정보가 필요한가?*
+
+- 메서드: PUT
+- URL: https://{ip}:{port}/wavynote/v1.0/write/save
+- 요청
+  - 헤더
+    - Authorization: Basic {ID:PW Base64 인코딩 데이터}
+    - Content-Type: application/json
+  - 본문
+    - `note_id`: 갱신할 노트의 고유 id 값
+    - `folder_id`: 갱신할 노트가 포함되어 있는 폴더의 고유 id 값
+    - `from_id`: 갱신할 노트 작성자의 id
+    - `title`: 갱신할 노트의 제목 
+    - `content`: 갱신할 노트의 본문 내용
+    - `keywords`: 갱신할 노트의 키워드
+  - 요청 본문 예시
+    ```json
+    {
+        "note_id": "09d05df1-2958-4a3d-b910-3b4fb079327b",
+        "folder_id": "980e71ba-0395-49aa-833e-3ebc76b3ec88",
+        "from_id": "wavynoteadmin@gmail.com",
+        "title": "나의첫번째노트(수정본)",
+        "content": "나의 첫 웨이비노트 본문 수정 내용입니다.",
+        "keywords": [
+            "b0d88d67-01fd-47f8-b426-6ca0657d0f6e"
+        ]
+    }
+    ```
+- 응답
+  - 본문
+    - `result`: 내가 쓴 노트 갱신 요청에 대한 성공/실패 여부(true/false)
+    - `msg`: 실패 시 반환하는 에러 메시지
+  - 응답 본문 예시
+    ```json
+    {
+        "result": "true",
+        "msg": ""
     }
     ```
 
 <br>
 
-## Box 페이지
+## 받은노트 페이지
 ### 노트를 주고 받는 대화방 목록 조회(최대 3개)
 - 메서드: GET
 - URL: https://{ip}:{port}/wavynote/v1.0/box/conversationlist?id={user_id}
@@ -507,6 +614,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
       - `conversation_id`: 대화방 고유의 id 값
       - `opp_nickname`: 대화 상대의 별명
       - `note_count`: 대화방에 존재하는 노트의 총 개수
+      - `new_note`: 대화방에 읽지않은 노트가 존재하는지 여부(true:존재함 false:존재하지않음)
   - 응답 본문 예시
     ```json
     {
@@ -514,12 +622,14 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
             {
                 "conversation_id": "1afc571d-61bf-4cef-95ce-ab791f999297",
                 "opp_nickname": "누군가",
-                "note_count": 20
+                "note_count": 20,
+                "new_note": false
             },
             {
                 "conversation_id": "e1ce587c-c6c0-46fc-b59d-fd8316a4502a",
                 "opp_nickname": "또다른누군가",
-                "note_count": 2
+                "note_count": 2,
+                "new_note": true
             }
         ]
     }
@@ -572,21 +682,23 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
 
 ### 특정 노트 조회
 - 메서드: GET
-- URL: https://{ip}:{port}/wavynote/v1.0/box/show?uid={user_id}&nid={note_id}
+- URL: https://{ip}:{port}/wavynote/v1.0/box/show?cid={}&nid={note_id}&uid={user_id}
 - 요청
   - 헤더
     - Authorization: Basic {ID:PW Base64 인코딩 데이터}
     - Content-Type: application/x-www-form-urlencoded
   - 본문
-    - `uid`: 사용자 id
+    - `cid`: 조회할 노트가 존재하는 대화방의 고유 id 값
     - `nid`: 조회할 노트의 고유 id 값
+    - `uid`: 사용자 id
 - 응답
   - 본문
     - `note_id`: 내가 조회한 노트의 고유 id 값
     - `folder_id`: 내가 조회한 노트가 포함되어 있는 폴더의 고유 id 값
-    - `from_id`: 내가 조회한 노트의 송신자 id
-    - `to_id`: 내가 조회한 노트의 수신자 id
-    - `save_at`: 내가 조회한 노트를 저장한 마지막 날짜 및 시간 정보 
+    - `conversation_id`: 내가 조회한 노트가 포함되어 있는 대화방의 고유 id 값
+    - `from_id`: 내가 조회한 노트 작성자의 id
+    - `to_id`: 내가 조회한 노트를 수신한 사용자의 id
+    - `save_at`: 내가 조회한 노트를 저장한 마지막 날짜 및 시간 정보
     - `send_at`: 내가 조회한 노트를 송신한 날짜 및 시간 정보
     - `title`: 내가 조회한 노트의 제목 
     - `content`: 내가 조회한 노트의 본문 내용
@@ -596,13 +708,16 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     {
         "note_id": "09d05df1-2958-4a3d-b910-3b4fb079327b",
         "folder_id": "980e71ba-0395-49aa-833e-3ebc76b3ec88",
+        "conversation_id": "1afc571d-61bf-4cef-95ce-ab791f999297",
         "from_id": "wavynoteadmin@gmail.com",
         "to_id": "somebody@naver.com",
         "save_at": "2023-11-01 21:00:00",
         "send_at": "2023-11-01 23:20:12",
         "title": "나의첫번째노트",
         "content": "나의 첫 웨이비노트 본문 내용입니다.",
-        "keywords": ["일상∙생각", "마음챙김"]
+        "keywords": [
+            "b0d88d67-01fd-47f8-b426-6ca0657d0f6e"
+        ]
     }
     ```
 
@@ -630,7 +745,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
 
 <br>
 
-## Profile 페이지
+## SignUp/SignIn 페이지
 ### 로그인 요청
 - 메서드: POST
 - URL: https://{ip}:{port}/wavynote/v1.0/profile/signin
@@ -639,13 +754,25 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     - Authorization: Basic {ID:PW Base64 인코딩 데이터}
     - Content-Type: application/json
   - 본문
+    - `id`: 로그인시 입력한 ID
+    - `password`: 로그인시 입력한 패스워드
   - 요청 본문 예시
     ```json
+    {
+        "id": "somebody@naver.com",
+        "password": "04F0BF9AB5963706415A0EC4C0E8167EBC8640B0B9A40870CDC39BE8A8DA813B"
+    }
     ```
 - 응답
   - 본문
+    - `folder_id`: 랜딩 페이지에서 보여줄 폴더의 고유 id 값
+    - `user_id`: 사용자 id
   - 응답 본문 예시
     ```json
+    {
+        "folder_id": "283744fe-7074-4ffa-abc6-dae8cb786058",
+        "user_id": "somebody@naver.com"
+    }
     ```
 
 ### 회원 가입 시 ID 중복 체크
@@ -656,10 +783,17 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     - Authorization: Basic {ID:PW Base64 인코딩 데이터}
     - Content-Type: application/x-www-form-urlencoded
   - 본문
+    - `id`: 사용자 id
 - 응답
   - 본문
+    - `result`: ID 중복 여부(true:중복된 ID가 없음, false:중복된 ID가 존재함)
+    - `msg`: 실패 시 반환하는 에러 메시지
   - 응답 본문 예시
     ```json
+    {
+        "result": "false",
+        "msg": "duplicated id"
+    }
     ```
 
 ### 회원 가입 요청
@@ -671,11 +805,31 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     - Authorization: Basic {ID:PW Base64 인코딩 데이터}
     - Content-Type: application/json
   - 본문
+    - `id`: 회원 가입시 입력한 ID
+    - `password`: 회원 가입시 입력한 패스워드
+    - `nickname`: 회원 가입시 입력한 닉네임
+    - `keywords`: 회원 가입시 입력한 키워드
+    - `emoji`: 회원 가입시 입력한 이모지
   - 요청 본문 예시
     ```json
+    {
+        "id": "somebody@naver.com",
+        "password": "04F0BF9AB5963706415A0EC4C0E8167EBC8640B0B9A40870CDC39BE8A8DA813B",
+        "nickname": "somebody",
+        "keywords": [
+            "b0d88d67-01fd-47f8-b426-6ca0657d0f6e"
+        ],
+        "emoji": "😎"
+    }
     ```
 - 응답
   - 본문
+    - `folder_id`: 랜딩 페이지에서 보여줄 폴더의 고유 id 값
+    - `user_id`: 사용자 id
   - 응답 본문 예시
     ```json
+    {
+        "folder_id": "283744fe-7074-4ffa-abc6-dae8cb786058",
+        "user_id": "somebody@naver.com"
+    }
     ```
