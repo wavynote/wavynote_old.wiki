@@ -180,7 +180,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     {
         "folder_id": "a3106a0c-5ce7-40f6-81f4-ff9b8ebb240b",
         "user_id": "wavynoteadmin@gmail.com",
-    	"folder_name": "생각정리"
+        "folder_name": "생각정리"
     }
     ```
 - 응답
