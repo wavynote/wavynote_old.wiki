@@ -14,15 +14,15 @@
   - [특정 폴더 이름 변경](#특정-폴더-이름-변경)
   - [특정 폴더 삭제](#특정-폴더-삭제)
   - [노트가 저장되는 폴더 변경](#노트가-저장되는-폴더-변경)
-  - [내가 쓴 특정 노트 삭제](#내가-쓴-특정-노트-삭제)
+  - [내가 작성한 특정 노트 삭제](#내가-작성한-특정-노트-삭제)
   - [전체 폴더를 대상으로 노트 내용 검색](#전체-폴더를-대상으로-노트-내용-검색)
   - [특정 폴더를 대상으로 글 내용 검색](#특정-폴더를-대상으로-글-내용-검색)
-  - [내가 쓴 노트 저장](#내가-쓴-노트-저장)
-  - [내가 쓴 노트를 특정 대상에게 보내기](#내가-쓴-노트를-특정-대상에게-보내기)
-  - [내가 쓴 노트를 오픈 노트에 공유하기](#내가-쓴-노트를-오픈-노트에-공유하기)
-  - [내가 쓴 노트를 랜덤 매칭을 통해 (비슷한 관심 주제를 갖는)임의의 대상에게 보내기](#내가-쓴-노트를-랜덤-매칭을-통해-비슷한-관심-주제를-갖는임의의-대상에게-보내기)
-  - [내가 쓴 노트 조회](#내가-쓴-노트-조회)
-  - [내가 쓴 노트 갱신](#내가-쓴-노트-갱신)
+  - [내가 작성한 노트 저장](#내가-작성한-노트-저장)
+  - [내가 작성한 노트를 특정 대상에게 보내기](#내가-작성한-노트를-특정-대상에게-보내기)
+  - [내가 작성한 노트를 오픈 노트에 공유하기](#내가-작성한-노트를-오픈-노트에-공유하기)
+  - [내가 작성한 노트를 랜덤 매칭을 통해 (비슷한 관심 주제를 갖는)임의의 대상에게 보내기](#내가-작성한-노트를-랜덤-매칭을-통해-비슷한-관심-주제를-갖는임의의-대상에게-보내기)
+  - [내가 작성한 노트 조회](#내가-작성한-노트-조회)
+  - [내가 작성한 노트 갱신](#내가-작성한-노트-갱신)
 - [받은노트 페이지](#받은노트-페이지)
   - [노트를 주고 받는 대화방 목록 조회(최대 3개)](#노트를-주고-받는-대화방-목록-조회최대-3개)
   - [특정 친구와 주고받은 노트 목록](#특정-친구와-주고받은-노트-목록)
@@ -273,7 +273,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     }
     ```
 
-### 내가 쓴 특정 노트 삭제
+### 내가 작성한 특정 노트 삭제
 - 메서드: DELETE
 - URL: https://{ip}:{port}/wavynote/v1.0/main/note
 - 요청
@@ -303,7 +303,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     ```
 - 응답
   - 본문
-    - `result`: 내가 쓴 특정 노트 삭제에 대한 성공/실패 여부(true/false)
+    - `result`: 내가 작성한 특정 노트 삭제에 대한 성공/실패 여부(true/false)
     - `msg`: 실패 시 반환하는 에러 메시지
   - 응답 본문 예시
     ```json
@@ -381,7 +381,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     }
     ```
 
-### 내가 쓴 노트 저장
+### 내가 작성한 노트 저장
 *대화 상대가 지정된 경우가 아님*<br>
 *노트의 고유한 id 값은 저장 시점에 자동으로 생성(uuid)*<br>
 *노트 별로 카테고리를 설정할 수 있는가?*<br>
@@ -393,11 +393,11 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     - Authorization: Basic {ID:PW Base64 인코딩 데이터}
     - Content-Type: application/json
   - 본문
-    - `folder_id`: 내가 쓴 노트가 포함되어 있는 폴더의 고유 id 값
+    - `folder_id`: 내가 작성한 노트가 포함되어 있는 폴더의 고유 id 값
     - `from_id`: 작성자의 id
-    - `title`: 내가 쓴 노트의 제목
-    - `content`: 내가 쓴 노트의 본문 내용
-    - `keywords`: 내가 쓴 노트의 키워드의 고유 id 값
+    - `title`: 내가 작성한 노트의 제목
+    - `content`: 내가 작성한 노트의 본문 내용
+    - `keywords`: 내가 작성한 노트의 키워드의 고유 id 값
   - 요청 본문 예시
     ```json
     {
@@ -412,7 +412,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     ```
 - 응답
   - 본문
-    - `result`: 내가 쓴 노트 저장에 대한 성공/실패 여부(true/false)
+    - `result`: 내가 작성한 노트 저장에 대한 성공/실패 여부(true/false)
     - `msg`: 실패 시 반환하는 에러 메시지
   - 응답 본문 예시
     ```json
@@ -422,7 +422,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     }
     ```
 
-### 내가 쓴 노트를 특정 대상에게 보내기
+### 내가 작성한 노트를 특정 대상에게 보내기
 - 메서드: POST
 - URL: https://{ip}:{port}/wavynote/v1.0/write/send
 - 요청
@@ -430,9 +430,9 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     - Authorization: Basic {ID:PW Base64 인코딩 데이터}
     - Content-Type: application/json
   - 본문
-    - `note_id`: 내가 쓴 노트의 고유 id 값
+    - `note_id`: 내가 작성한 노트의 고유 id 값
     - `from_id`: 작성자의 id
-    - `to_id`: 내가 쓴 노트를 보내는 대상의 id
+    - `to_id`: 내가 작성한 노트를 보내는 대상의 id
     - `conversation_id`: 대화방의 고유 id 값
   - 요청 본문 예시
     ```json
@@ -445,7 +445,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     ```
 - 응답
   - 본문
-    - `result`: 내가 쓴 노트 보내기에 대한 성공/실패 여부(true/false)
+    - `result`: 내가 작성한 노트 보내기에 대한 성공/실패 여부(true/false)
     - `msg`: 실패 시 반환하는 에러 메시지
   - 응답 본문 예시
     ```json
@@ -455,7 +455,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     }
     ```
 
-### 내가 쓴 노트를 오픈 노트에 공유하기
+### 내가 작성한 노트를 오픈 노트에 공유하기
 *대화방에 부여되는 고유한 id 값은 저장 시점에 자동으로 생성(uuid)*
 
 - 메서드: POST
@@ -476,7 +476,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     ```
 - 응답
   - 본문
-    - `result`: 내가 쓴 노트 (오픈 노트에)공유하기에 대한 성공/실패 여부(true/false)
+    - `result`: 내가 작성한 노트 (오픈 노트에)공유하기에 대한 성공/실패 여부(true/false)
     - `msg`: 실패 시 반환하는 에러 메시지
   - 응답 본문 예시
     ```json
@@ -486,7 +486,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     }
     ```
 
-### 내가 쓴 노트를 랜덤 매칭을 통해 (비슷한 관심 주제를 갖는)임의의 대상에게 보내기
+### 내가 작성한 노트를 랜덤 매칭을 통해 (비슷한 관심 주제를 갖는)임의의 대상에게 보내기
 *응답값에 매칭된 대화방에 대한 정보가 필요한가?*
 
 - 메서드: POST
@@ -517,7 +517,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     }
     ```
 
-### 내가 쓴 노트 조회
+### 내가 작성한 노트 조회
 *응답값에 `conversation_id`와 `to` 정보가 필요한가?*
 
 - 메서드: GET
@@ -559,7 +559,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     }
     ```
 
-### 내가 쓴 노트 갱신
+### 내가 작성한 노트 갱신
 *응답값에 `conversation_id`와 `to` 정보가 필요한가?*
 
 - 메서드: PUT
@@ -590,7 +590,7 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     ```
 - 응답
   - 본문
-    - `result`: 내가 쓴 노트 갱신 요청에 대한 성공/실패 여부(true/false)
+    - `result`: 내가 작성한 노트 갱신 요청에 대한 성공/실패 여부(true/false)
     - `msg`: 실패 시 반환하는 에러 메시지
   - 응답 본문 예시
     ```json
