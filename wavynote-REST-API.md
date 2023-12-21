@@ -761,8 +761,25 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     - `uid`: 사용자 id
 - 응답
   - 본문
+    - `data`: 오픈 노트에 공유된 노트 정보
+     - `note_id`: 오픈 노트에 공유한 노트의 고유 id 값
+     - `conversation_id`: 오픈 노트 공유를 통해 생성된 대화방 고유 id 값
+     - `title`: 오픈 노트에 공유한 노트의 제목
+     - `preview`: 오픈 노트에 공유한 노트의 본문 미리보기
+     - `post_at`: 오픈 노트에 공유한 시간
   - 응답 본문 예시
     ```json
+    {
+        "data": [
+        {
+          "note_id": "09d05df1-2958-4a3d-b910-3b4fb079327b",
+          "conversation_id": "1afc571d-61bf-4cef-95ce-ab791f999297",
+          "title": "my first note",
+          "preview": "This is the main text of my first wavy note.",
+          "post_at": "2023-12-19 15:55:48"
+        }
+      ]
+    }
     ```
 
 ### 특정 오픈노트 조회
@@ -773,12 +790,26 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     - Authorization: Basic {ID:PW Base64 인코딩 데이터}
     - Content-Type: application/x-www-form-urlencoded
   - 본문
-    - `nid`:
-    - `cid`:
+    - `nid`: 조회할 특정 오픈 노트의 고유 id 값
+    - `cid`: 조회할 특정 오픈 노트의 대화방 고유 id 값
 - 응답
   - 본문
   - 응답 본문 예시
     ```json
+    {
+        "note_id": "09d05df1-2958-4a3d-b910-3b4fb079327b",
+        "folder_id": "980e71ba-0395-49aa-833e-3ebc76b3ec88",
+        "conversation_id": "1afc571d-61bf-4cef-95ce-ab791f999297",
+        "from_id": "wavynoteadmin@gmail.com",
+        "to_id": "somebody@naver.com",
+        "save_at": "2023-11-01 21:00:00",
+        "send_at": "2023-11-01 23:20:12",
+        "title": "나의첫번째노트",
+        "content": "나의 첫 웨이비노트 본문 내용입니다.",
+        "keywords": [
+            "b0d88d67-01fd-47f8-b426-6ca0657d0f6e"
+        ]
+    }
     ```
 
 ### 오픈노트 대상으로 노트 내용 검색
@@ -789,11 +820,28 @@ https://www.figma.com/file/7fY7Jos8W7BYVs141IJsT1/wavy-note?type=design&node-id=
     - Authorization: Basic {ID:PW Base64 인코딩 데이터}
     - Content-Type: application/x-www-form-urlencoded
   - 본문
-    - `query`:
+    - `query`: 검색어
 - 응답
   - 본문
+    - `data`: 오픈 노트에 공유된 노트 정보
+     - `note_id`: 오픈 노트에 공유한 노트의 고유 id 값
+     - `conversation_id`: 오픈 노트 공유를 통해 생성된 대화방 고유 id 값
+     - `title`: 오픈 노트에 공유한 노트의 제목
+     - `preview`: 오픈 노트에 공유한 노트의 본문 미리보기
+     - `post_at`: 오픈 노트에 공유한 시간
   - 응답 본문 예시
     ```json
+    {
+        "data": [
+        {
+          "note_id": "09d05df1-2958-4a3d-b910-3b4fb079327b",
+          "conversation_id": "1afc571d-61bf-4cef-95ce-ab791f999297",
+          "title": "my first note",
+          "preview": "This is the main text of my first wavy note.",
+          "post_at": "2023-12-19 15:55:48"
+        }
+      ]
+    }
     ```
 
 <br>
